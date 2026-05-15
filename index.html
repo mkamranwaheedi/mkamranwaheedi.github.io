@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        glass: 'rgba(255, 255, 255, 0.03)',
+                        borderGlass: 'rgba(255, 255, 255, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer base {
+            body { @apply bg-[#050505] text-white antialiased; }
+        }
+        @layer components {
+            .glass-card {
+                @apply bg-glass border border-borderGlass backdrop-blur-xl rounded-3xl transition-all duration-500;
+            }
+            .glass-card:hover {
+                @apply border-white/30 bg-white/[0.06] -translate-y-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)];
+            }
+            .gradient-text {
+                @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-500;
+            }
+            .blob {
+                @apply absolute blur-[120px] rounded-full opacity-20 -z-10;
+            }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Background Blobs -->
+    <div class="blob w-[500px] h-[500px] bg-blue-600 top-[-10%] left-[-10%]"></div>
+    <div class="blob w-[400px] h-[400px] bg-purple-600 bottom-[10%] right-[-5%]"></div>
+
+    <!-- Nav -->
+    <nav class="max-w-6xl mx-auto px-8 py-10 flex justify-between items-center">
+        <div class="text-xl font-extrabold tracking-tighter italic">AURORA<span class="text-blue-500">.</span></div>
+        <div class="hidden md:flex gap-10 text-sm font-medium text-gray-400">
+            <a href="#" class="hover:text-white transition-colors">Project</a>
+            <a href="#" class="hover:text-white transition-colors">Services</a>
+            <a href="#" class="hover:text-white transition-colors">About</a>
+        </div>
+        <button class="px-6 py-2 rounded-full border border-white/10 hover:bg-white hover:text-black transition-all duration-300 text-sm font-semibold">
+            Let's Talk
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="max-w-6xl mx-auto px-8 pt-20 pb-32">
+        <span class="px-4 py-1.5 rounded-full border border-white/10 text-xs font-medium tracking-widest uppercase mb-6 inline-block bg-white/5">
+            Available for freelance
+        </span>
+        <h1 class="text-6xl md:text-8xl font-extrabold leading-[1.1] tracking-tight mb-8">
+            Designing <br> <span class="gradient-text">Future-Proof</span> <br> Interfaces.
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-xl leading-relaxed">
+            I craft immersive digital experiences where aesthetics meets high-performance code. 
+        </p>
+    </section>
+
+    <!-- Work Section -->
+    <main class="max-w-6xl mx-auto px-8 pb-40">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Card 1 -->
+            <div class="glass-card group p-4">
+                <div class="overflow-hidden rounded-2xl aspect-[4/3] bg-zinc-900">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800" 
+                         alt="Abstract" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold">Lumina App</h3>
+                        <span class="text-xs text-gray-500 border border-gray-800 px-2 py-1 rounded">2026</span>
+                    </div>
+                    <p class="text-gray-400 text-sm italic">UI/UX Design • Web Development</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card group p-4">
+                <div class="overflow-hidden rounded-2xl aspect-[4/3] bg-zinc-900">
+                    <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=800" 
+                         alt="Abstract" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-80">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-2xl font-bold">Orbit Protocol</h3>
+                        <span class="text-xs text-gray-500 border border-gray-800 px-2 py-1 rounded">2026</span>
+                    </div>
+                    <p class="text-gray-400 text-sm italic">Brand Identity • 3D Interaction</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Simple Footer -->
+    <footer class="max-w-6xl mx-auto px-8 py-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
+        <p class="text-gray-500 text-sm">© 2026 Aurora Creative. All rights reserved.</p>
+        <div class="flex gap-8 text-gray-400 text-sm">
+            <a href="#" class="hover:text-blue-400">Dribbble</a>
+            <a href="#" class="hover:text-blue-400">Instagram</a>
+            <a href="#" class="hover:text-blue-400">LinkedIn</a>
+        </div>
+    </footer>
+
+</body>
+</html>
